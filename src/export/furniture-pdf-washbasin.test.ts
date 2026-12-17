@@ -63,7 +63,7 @@ describe("легенда: образец умывальника", () => {
     expect(filled).toEqual([])
   })
 
-  it("WBL-02: запись «Умывальник» последняя в легенде страницы со всеми видами, после «Трапа в стену»; все записи помещаются по высоте на A3", () => {
+  it("WBL-02: запись «Умывальник» в легенде страницы со всеми видами, после «Трапа в стену»; все записи помещаются по высоте на A3", () => {
     const battery: Battery = { id: "b1", wallId: "k1", face: 1, anchor: "a", offsetCm: 100, lengthCm: 70, thicknessCm: 10, gapCm: 3 }
     const materials = ["blocks", "brick", "concrete", "gkl", "wood-long"] as const
     const walls = [...rectWalls("k", 0, 0, 420, 320), ...materials.map((m, i) => wall(`m${i}`, 600, i * 60, 800, i * 60, 10, m))]
@@ -75,8 +75,9 @@ describe("легенда: образец умывальника", () => {
     const page = pagesOf(d)[5]
     if (!page) throw new Error("страницы «Мебель» нет")
     const labels = legendEntries(page).map((e) => e.label)
-    expect(labels.at(-1)).toBe("Умывальник")
-    expect(labels.at(-2)).toBe("Трап в стену")
+    // TCR (change add-robot-vacuum): после умывальника добавлен робот-пылесос
+    expect(labels.at(-2)).toBe("Умывальник")
+    expect(labels.at(-3)).toBe("Трап в стену")
     expect(labels).toContain("Раковина")
     expect(Math.ceil(labels.length / LEGEND_COLUMN_CAPACITY) * LEGEND_COLUMN_CAPACITY).toBeGreaterThanOrEqual(labels.length)
     expect(LEGEND_COLUMN_CAPACITY * LEGEND_ROW_PITCH_MM).toBeLessThanOrEqual(222)

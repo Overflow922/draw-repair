@@ -47,6 +47,8 @@ const ITEMS: Record<FurnitureItem["kind"], FurnitureItem> = {
   wallShowerDrain: item("n", "wallShowerDrain", 2300, 400, 70, 8),
   // TCR (change add-washbasin): в каталоге новый вид (запись нужна типу Record; наборы FIFTEEN и ALL не меняются)
   washbasin: item("i", "washbasin", 2400, 400, 60, 48),
+  // TCR (change add-robot-vacuum): в каталоге новый вид
+  robotVacuum: item("rv", "robotVacuum", 2500, 400, 35, 42.5),
 }
 
 // страница «Мебель» со всеми материалами, батареей, стояком, воздуховодом, штукатуркой, гипсокартоном и предметами заданных видов

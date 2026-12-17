@@ -75,8 +75,9 @@ describe("легенда: образец трапа в стену", () => {
     if (!page) throw new Error("страницы «Мебель» нет")
     const labels = legendEntries(page).map((e) => e.label)
     // TCR (change add-washbasin): после «Трапа в стену» в каталоге идёт «Умывальник»
-    expect(labels.at(-2)).toBe("Трап в стену")
-    expect(labels.at(-3)).toBe("Тропический душ")
+    // TCR (change add-robot-vacuum): после умывальника добавлен робот-пылесос
+    expect(labels.at(-3)).toBe("Трап в стену")
+    expect(labels.at(-4)).toBe("Тропический душ")
     expect(Math.ceil(labels.length / LEGEND_COLUMN_CAPACITY) * LEGEND_COLUMN_CAPACITY).toBeGreaterThanOrEqual(labels.length)
     expect(LEGEND_COLUMN_CAPACITY * LEGEND_ROW_PITCH_MM).toBeLessThanOrEqual(222)
   })

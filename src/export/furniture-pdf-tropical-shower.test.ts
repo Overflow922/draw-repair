@@ -76,8 +76,9 @@ describe("легенда: образец тропического душа", () 
     const labels = legendEntries(page).map((e) => e.label)
     // TCR (change add-wall-shower-drain): после «Тропического душа» в каталоге идёт «Трап в стену»
     // TCR (change add-washbasin): после «Трапа в стену» в каталоге идёт «Умывальник»
-    expect(labels.at(-3)).toBe("Тропический душ")
-    expect(labels.at(-4)).toBe("Унитаз")
+    // TCR (change add-robot-vacuum): после умывальника добавлен робот-пылесос
+    expect(labels.at(-4)).toBe("Тропический душ")
+    expect(labels.at(-5)).toBe("Унитаз")
     expect(Math.ceil(labels.length / LEGEND_COLUMN_CAPACITY) * LEGEND_COLUMN_CAPACITY).toBeGreaterThanOrEqual(labels.length)
     expect(LEGEND_COLUMN_CAPACITY * LEGEND_ROW_PITCH_MM).toBeLessThanOrEqual(222)
   })

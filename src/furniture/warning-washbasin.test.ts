@@ -10,9 +10,10 @@ const hit = (kind: Overlap["kind"], itemKind: Overlap["itemKind"]): Overlap => (
 const pair = (itemKind: Overlap["itemKind"], otherKind: Overlap["itemKind"]): Overlap => ({ kind: "furniture", itemId: "a", itemKind, otherKind, region: [] })
 
 describe("каталог: умывальник", () => {
-  it("WWB-01: двадцать седьмой и последний вид — «Умывальник» 60 × 48, угол 0; «Раковина» остаётся 45 × 40", () => {
-    expect(FURNITURE_KIND_ORDER).toHaveLength(27)
-    expect(FURNITURE_KIND_ORDER.at(-1)).toBe("washbasin")
+  it("WWB-01: двадцать седьмой вид — «Умывальник» 60 × 48, угол 0; «Раковина» остаётся 45 × 40", () => {
+    // TCR (change add-robot-vacuum): после умывальника добавлен робот-пылесос
+    expect(FURNITURE_KIND_ORDER).toHaveLength(28)
+    expect(FURNITURE_KIND_ORDER.at(-2)).toBe("washbasin")
     expect(kindEntry("washbasin").defaults).toEqual({ widthCm: 60, lengthCm: 48, angleDeg: 0 })
     expect(kindEntry("sink").defaults).toEqual({ widthCm: 45, lengthCm: 40, angleDeg: 0 })
   })

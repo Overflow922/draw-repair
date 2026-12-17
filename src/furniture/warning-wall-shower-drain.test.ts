@@ -12,8 +12,9 @@ const pair = (itemKind: Overlap["itemKind"], otherKind: Overlap["itemKind"]): Ov
 describe("каталог: трап в стену", () => {
   it("WWD-01: двадцать шестой вид — «Трап в стену» 70 × 8, угол 0", () => {
     // TCR (change add-washbasin): после «Трапа в стену» в каталоге идёт «Умывальник», видов двадцать семь
-    expect(FURNITURE_KIND_ORDER).toHaveLength(27)
-    expect(FURNITURE_KIND_ORDER.at(-2)).toBe("wallShowerDrain")
+    // TCR (change add-robot-vacuum): после умывальника добавлен робот-пылесос
+    expect(FURNITURE_KIND_ORDER).toHaveLength(28)
+    expect(FURNITURE_KIND_ORDER.at(-3)).toBe("wallShowerDrain")
     expect(kindEntry("wallShowerDrain").defaults).toEqual({ widthCm: 70, lengthCm: 8, angleDeg: 0 })
   })
 })

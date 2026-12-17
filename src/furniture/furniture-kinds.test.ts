@@ -20,7 +20,9 @@ describe("каталог видов мебели", () => {
     // TCR (change add-furniture-tropical-shower): в каталоге новый вид
     // TCR (change add-wall-shower-drain): в каталоге новый вид
     // TCR (change add-washbasin): в каталоге новый вид
-    expect(FURNITURE_KIND_ORDER).toEqual(["table", "chair", "sofa", "desk", "officeChair", "tv", "wallCabinet", "bed", "nightstand", "slidingWardrobe", "doubleWardrobe", "curtains", "kitchenCabinet", "fridge", "wineCabinet", "hob", "dishwasher", "sink", "kitchenColumn", "oven", "microwave", "washer", "dryer", "toilet", "tropicalShower", "wallShowerDrain", "washbasin"])
+    // TCR (change add-robot-vacuum): в каталоге новый вид
+    expect(FURNITURE_KIND_ORDER).toEqual(["table", "chair", "sofa", "desk", "officeChair", "tv", "wallCabinet", "bed", "nightstand", "slidingWardrobe", "doubleWardrobe", "curtains", "kitchenCabinet", "fridge", "wineCabinet", "hob", "dishwasher", "sink", "kitchenColumn", "oven", "microwave", "washer", "dryer", "toilet", "tropicalShower", "wallShowerDrain", "washbasin", "robotVacuum"])
+    expect(kindEntry("robotVacuum").defaults).toEqual({ widthCm: 35, lengthCm: 42.5, angleDeg: 0 })
     expect(kindEntry("washbasin").label).toBe("Умывальник")
     expect(kindEntry("washbasin").plaqueWord).toBe("умывальник")
     expect(kindEntry("washbasin").defaults).toEqual({ widthCm: 60, lengthCm: 48, angleDeg: 0 })

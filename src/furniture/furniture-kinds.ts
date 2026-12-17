@@ -21,6 +21,7 @@ import { kitchenCabinetDrawing } from "./kitchen-cabinet-drawing"
 import { hobDrawing, sinkDrawing } from "./kitchen-inset-drawing"
 import { dishwasherDrawing, wineCabinetDrawing } from "./kitchen-module-drawing"
 import { dryerDrawing, washerDrawing } from "./laundry-drawing"
+import { robotVacuumDrawing } from "./robot-vacuum-drawing"
 import { TOILET_DEFAULTS, toiletBounds } from "./toilet"
 import { toiletDrawing } from "./toilet-drawing"
 import { tropicalShowerDrawing } from "./tropical-shower-drawing"
@@ -309,6 +310,14 @@ export const FURNITURE_KINDS = {
     drawing: washbasinDrawing,
     icon: '<rect x="3" y="4" width="18" height="16" rx="1"/><rect x="5.500" y="9" width="13" height="8.500" rx="3"/><circle cx="12" cy="13.500" r="1"/><circle cx="12" cy="6.500" r="0.900"/><circle cx="8.500" cy="6.500" r="0.600"/><circle cx="15.500" cy="6.500" r="0.600"/>',
     water: true,
+  },
+  robotVacuum: {
+    label: "Робот-пылесос",
+    group: "room",
+    plaqueWord: "робот-пылесос",
+    defaults: { widthCm: 35, lengthCm: 42.5, angleDeg: 0 },
+    drawing: robotVacuumDrawing,
+    icon: '<rect x="6" y="2" width="12" height="4" rx="1"/><circle cx="12" cy="14" r="8"/><path d="M6 13h12M11 10h2"/><circle cx="12" cy="17" r="2"/>',
   },
 } as const satisfies Record<string, FurnitureKindEntry>
 

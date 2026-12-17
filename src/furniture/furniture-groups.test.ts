@@ -14,16 +14,17 @@ describe("состав групп (FKG-01)", () => {
     expect(FURNITURE_GROUPS.map((g) => g.label)).toEqual(["Комната", "Спальня", "Кухня", "Санузел"])
   })
 
-  it("FKG-02: виды групп — по спеке, в порядке каталога (8 / 4 / 11 / 4)", () => {
-    expect(kindsOfGroup("room")).toEqual(["table", "chair", "sofa", "desk", "officeChair", "tv", "wallCabinet", "curtains"])
+  // TCR (change add-robot-vacuum): в каталоге новый вид
+  it("FKG-02: виды групп — по спеке, в порядке каталога (9 / 4 / 11 / 4)", () => {
+    expect(kindsOfGroup("room")).toEqual(["table", "chair", "sofa", "desk", "officeChair", "tv", "wallCabinet", "curtains", "robotVacuum"])
     expect(kindsOfGroup("bedroom")).toEqual(["bed", "nightstand", "slidingWardrobe", "doubleWardrobe"])
     expect(kindsOfGroup("kitchen")).toEqual(["kitchenCabinet", "fridge", "wineCabinet", "hob", "dishwasher", "sink", "kitchenColumn", "oven", "microwave", "washer", "dryer"])
     expect(kindsOfGroup("bathroom")).toEqual(["toilet", "tropicalShower", "wallShowerDrain", "washbasin"])
   })
 
-  it("FKG-03: каждый вид каталога — ровно в одной группе, вместе двадцать семь", () => {
+  it("FKG-03: каждый вид каталога — ровно в одной группе, вместе двадцать восемь", () => {
     const all = FURNITURE_GROUPS.flatMap((g) => kindsOfGroup(g.key))
-    expect(all).toHaveLength(27)
+    expect(all).toHaveLength(28)
     expect([...all].sort()).toEqual([...FURNITURE_KIND_ORDER].sort())
     for (const kind of FURNITURE_KIND_ORDER) expect(kindsOfGroup(groupOf(kind))).toContain(kind)
   })
